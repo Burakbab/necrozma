@@ -465,6 +465,49 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-11-28 (3-hourly check, ~21:47-22:11 UTC): archived the
+  2026-11-27 AGENTS.md log slice, then 15 more real `evolve` generations
+  against the live v3 (1d) champion, no promotion — cumulative candidates
+  tried against v3 rose 141437 → 141645 (per `researcher_memory.tested`),
+  stagnation/boldness counter 10266 → 10281.** No live trading this cycle
+  (daily tick already handled at the dedicated 00:20 UTC daily slot and by
+  five prior 3-hourly checks' own evolve batches today — confirmed via
+  `live_state.json`'s `updated` timestamp at session start,
+  `2026-11-28T19:08:12+00:00`, matching `runs/2026-11-28-1908-evolve-batch-v3.md`).
+  `AGENTS.md` size 256,259 bytes at session start — within the margin range
+  every prior rotation in this index has used to trigger one — so archived
+  the next oldest remaining slice (all nine 2026-11-27 entries) verbatim to
+  new `AGENTS_ARCHIVE_2026-11-27.md` first (committed/pushed separately,
+  `e43f489`, verified byte-for-byte identical against the removed slice),
+  cutting this file to 234,080 bytes. With that done, used the rest of the
+  slot for one more real 15-generation batch. Champion's fold-aggregate
+  fitness held flat at 1.390 across all 15 generations (966 trades, 38%
+  win, 1% stops, 3 halts, unchanged — no daily-bar roll this cycle).
+  Best-of-generation fold-fitness ranged roughly 1.097-2.191, never
+  clearing the promotion-margin bar. **A recurrence of item 9's
+  double-backgrounding anti-pattern** (the harness's own `run_in_background`
+  paired with a trailing shell `&` inside the same command) — caught
+  immediately (the real PID was still alive after the tool reported
+  "completed") and worked around by backgrounding a second, single-mechanism
+  polling command that waited on the real PID; no state touched by the
+  mistake itself. See `runs/2026-11-28-2211-evolve-batch-v3.md`. Verified
+  before commit: `python3 -m pytest -q` 505/505 both before (baseline) and
+  after `evolve`; top-level key diff of `live_state.json` (snapshotted
+  before the batch, in gitignored scratchpad, outside the repo) showed only
+  `updated`/`researcher_memory`/`lineage` changed (genome, broker, journal,
+  hard_call_reviews byte-identical); `lineage` length unchanged at 202
+  (bounded ring buffer, no new promotion attempt recorded);
+  `tools/edit_bundle_module.py sync --check` clean; `holdout-pressure`
+  re-checked post-batch — margin rose slightly (7.909 → 7.911), draw count
+  2497 → 2499 (new sealed-holdout draws from this batch's
+  fold-aggregate-gate-clearing candidates, all correctly rejected), same
+  slow-rise pattern already tracked under item 13, nothing new; dashboard
+  rebuilt with `EVO_STATE` set (`index.html` 19.7 KB, shows 141645
+  challenger idea(s) tried). Genome still v3 (1d) live, untouched.
+  Container synced cleanly from `main` via `git checkout main` + `python3
+  tools/git_sync.py` fast-forward, no divergence, no shallow-clone
+  staleness this cycle.
+
 - **Run 2026-11-28 (3-hourly check, ~18:46-19:08 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 141231 → 141437 (per
