@@ -465,6 +465,56 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-11-29 (weekend all-hands, ~06:00-07:56 UTC): 60 real `evolve`
+  generations against the live v3 (1d) champion (4x the usual 3-hourly
+  check's batch size, given the weekend's bigger time budget), no
+  promotion — cumulative candidates tried against v3 rose 142056 → 142882
+  (per `researcher_memory.tested`), stagnation/boldness counter 10311 →
+  10371.** Reviewed every open "Next steps" item first: item 5 (short
+  selling)'s 2026-11-08 write-up explicitly recommends against further
+  sweeps inside the same signal family without a genuinely new kind of
+  input this repo has no way to source; item 6 (equities/FX) needs an
+  owner data-source decision; item 13 (`HOLDOUT_SIGMA` calibration) is the
+  owner's risk-appetite call, last re-checked 2026-11-22 with no new
+  evidence since; item 2 is parked; `review-hard-calls` showed 0 pending
+  (6 reviewed so far, unchanged). With nothing new to open on any
+  structural item, spent the session on a deliberately larger batch of
+  the core search. `AGENTS.md` size 242,587 bytes at session start —
+  comfortably under the archival-trigger range recent cycles have used,
+  not archived this cycle. Champion's fold-aggregate fitness held
+  completely flat at 0.817 across all 60 generations (946 trades, 36%
+  win, 1% stops, 4 halts, unchanged). Best-of-generation fold-fitness
+  ranged roughly 0.791-2.698; several individual proposals cleared the
+  fold-aggregate bar on their own search data but every one still lost on
+  the sealed holdout once checked. Backgrounded via the harness's own
+  `run_in_background` option directly on the `evolve 60` command, no
+  `nohup`/`&`, per item 9's standing rule — ran cleanly for its full ~105
+  minutes, no detachment issues. See
+  `runs/2026-11-29-0600-weekend-all-hands.md`. Verified before commit:
+  `python3 -m pytest -q` 505/505 both before (baseline) and after
+  `evolve`; top-level key diff of `live_state.json` (snapshotted before
+  the batch, in gitignored scratchpad, outside the repo) showed only
+  `updated`/`researcher_memory`/`lineage` changed (genome, broker,
+  journal, hard_call_reviews byte-identical); `lineage` length unchanged
+  at 202 (bounded ring buffer, no new promotion attempt recorded);
+  `tools/edit_bundle_module.py sync --check` clean; `holdout-pressure`
+  re-checked post-batch — margin rose slightly (7.918 → 7.931), draw count
+  2534 → 2599 (65 new sealed-holdout draws from this batch's
+  fold-aggregate-gate-clearing candidates, all correctly rejected), same
+  slow-rise pattern already tracked under item 13, nothing new; dashboard
+  rebuilt with `EVO_STATE` set (`index.html` 19.3 KB, shows 142882
+  challenger idea(s) tried). Genome still v3 (1d) live, untouched.
+  Reading: a 4x-larger batch than usual found the same flat fitness and
+  the same fold-winner-loses-holdout pattern as every recent smaller
+  batch — further evidence this reads as "search hasn't found a
+  genuinely much-better genome yet," not a gate-calibration problem, per
+  item 13's own standing analysis. Container synced cleanly from `main`
+  via `git checkout main` + `python3 tools/git_sync.py` fast-forward
+  through 50 already-pushed commits, no divergence, no shallow-clone
+  staleness this cycle. Hit the recurring `pip3` vs `python3 -m pip`
+  numpy/pandas split again — `python3 -m pip install -r requirements.txt
+  -q` fixed it immediately, same as prior sessions.
+
 - **Run 2026-11-29 (3-hourly check, ~03:46-04:08 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 141852 → 142056 (per
