@@ -61,8 +61,14 @@ Every scheduled run, in order:
    merge-base at all even with full history) — `origin/main` is authoritative
    in that case. Never force-push.
 
-3. **`pip3 install -r requirements.txt -q`** — the cloud sandbox starts bare with
-   no numpy/pandas.
+3. **`python3 -m pip install -r requirements.txt -q`** — the cloud sandbox
+   starts bare with no numpy/pandas. Use `python3 -m pip`, not plain `pip3`:
+   `pip3 install ...` has silently failed to make numpy importable across
+   many sessions (recurring friction point flagged again 2026-11-30 20:30
+   UTC daily evaluation — see that run note), while `python3 -m pip` has
+   fixed it immediately every single time it's been tried as the
+   workaround. This step's wording was changed to the working form directly
+   so future sessions don't have to rediscover the fix.
 
 4. **Do the work** (see the per-routine task, and Next steps below).
 
