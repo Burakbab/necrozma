@@ -97,6 +97,45 @@ Genome still v3 (1d) live, untouched throughout. No constitution change, no
 bytes — below the range recent rotations have used to trigger archival, so
 no archival pass this cycle.
 
+## Push collision with a concurrent 3-hourly check
+
+By the time this session's batch finished and was ready to commit, a
+concurrent 3-hourly check had already pushed its own independent
+15-generation `evolve` batch, started from the exact same base state
+(`tested`=152103) this session started from. Real collision, not a
+force-push or rewritten history — `git push` was rejected, `git fetch`
+confirmed `origin/main` had moved to a new commit with its own legitimate
+evolve batch. `git pull --rebase` hit a genuine content conflict in
+`AGENTS.md`, `index.html`, and `live_state.json` (both branches extended
+`researcher_memory`/`lineage` independently from the same starting point).
+
+Resolution: rather than hand-splice the two independently-run deltas into
+`researcher_memory.tested` (straightforward, just a dedup set) and
+`lineage` (a bounded 202-entry ring buffer of per-generation summaries that
+several diagnostics — `succession-audit`, `fold-dd-blindspot
+--also-version`, the dashboard's generation count — depend on having a
+coherent chronological order), this session kept the already-pushed
+3-hourly check's `live_state.json` as authoritative for the merge and did
+not try to merge this session's own 547 additional tried-candidate records
+into it. `AGENTS.md` was merged by hand (both batches' "Current state"
+entries kept, in order), `index.html` was rebuilt fresh from the final
+merged `live_state.json` rather than conflict-resolved by hand.
+
+Net effect: this session's own 40-generation batch was real, fully run,
+and fully verified against its own starting state (everything in the
+"What ran"/"Verification" sections above is accurate as a description of
+that local run) — but the permanent, pushed record of `researcher_memory`
+going forward is the 3-hourly check's smaller batch (152103 → 152312,
+stagnation → 11058), not this session's (→ 152650, stagnation → 11084).
+No harm done: neither batch promoted, and `genome`/`broker`/`journal` were
+byte-identical in both branches the whole time — the only thing not
+carried forward is some redundant search bookkeeping. Flagging this
+resolution explicitly rather than silently, since it's a reasonable
+precedent for the next time two scheduled sessions collide on a live
+`evolve` push: prefer keeping the already-pushed state authoritative over
+hand-editing the bounded `lineage` ring buffer, unless a future session has
+a concrete reason the lost bookkeeping actually matters.
+
 ## Reading
 
 Nothing here moves the needle on the standing question (does a genome exist
