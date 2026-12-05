@@ -471,6 +471,51 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-05 (weekend all-hands, ~06:00-07:08 UTC): 40 more real
+  `evolve` generations against the live v3 (1d) champion (2.5x a typical
+  3-hourly batch, using the weekend's larger time budget), no promotion —
+  cumulative candidates tried against v3 rose 152103 → 152650 (per
+  `researcher_memory.tested`), stagnation/boldness counter 11044 → 11084.**
+  Structural items (5, 6, 13) all either closed, parked pending a real new
+  data source, or explicitly the owner's call per their own prior writeups —
+  tried item 5's own suggested "different kind of input" anyway (a real
+  measured Binance funding rate instead of the modelled borrow constant):
+  `fapi.binance.com` is geo-restricted from this environment (HTTP 451,
+  Binance's own message, not a proxy block) — confirmed closed, not just
+  assumed. See `runs/2026-12-05-0600-weekend-all-hands.md` for the full
+  writeup. Champion's fold-aggregate fitness held flat at 1.099 across all
+  40 generations (952 trades, 38% win, 1% stops, 3 halts, unchanged).
+  Best-of-generation fold-fitness ranged roughly 1.099-2.990, never clearing
+  the promotion-margin bar. Backgrounded via `tools/background_runner.py
+  start`/`wait` (no `nohup`/`&`), per item 9's standing rule — the first
+  `wait` call hit its own tool-level 30-minute background timeout and was
+  stopped while the real evolve process kept running detached (confirmed
+  alive via `kill -0`, log still advancing past generation 27/40); a second
+  `wait` call picked it back up to completion. Verified before commit:
+  `python3 -m pytest -q` 505/505 both before (baseline) and after `evolve`;
+  top-level key diff of `live_state.json` (snapshotted before the batch, in
+  gitignored scratchpad, outside the repo) showed only
+  `updated`/`researcher_memory`/`lineage` changed (genome, broker, journal,
+  hard_call_reviews byte-identical); `lineage` length unchanged at 202
+  (bounded ring buffer, no new promotion attempt recorded);
+  `tools/edit_bundle_module.py sync --check` clean; `holdout-pressure`
+  re-checked post-batch — margin rose slightly (7.989 → 7.995), draw count
+  2915 → 2949 (34 new sealed-holdout draws from this batch's
+  fold-aggregate-gate-clearing candidates, all correctly rejected), same
+  slow-rise pattern already tracked under item 13, nothing new. Also ran
+  `live-benchmark` (recommended as routine for weekend sessions by the
+  2026-11-21 all-hands): **+40.70% excess return** over 112 real 1d bars
+  (live account +25.03% vs. equal-weight buy-and-hold −15.68%), up from
+  2026-11-21's +28.20% — continuing to strengthen, descriptive only, no
+  decision point reached (see item 0 below). `review-hard-calls` showed 0
+  pending, 6 reviewed so far, unchanged. `AGENTS.md` size 242,422 bytes at
+  session start — below the range recent cycles have used to trigger
+  archival, not archived this cycle. Dashboard rebuilt with `EVO_STATE` set
+  (`index.html` 20.7 KB, shows 152650 challenger idea(s) tried). Genome
+  still v3 (1d) live, untouched. Container synced cleanly from `main` at
+  session start via `git checkout main` + `python3 tools/git_sync.py`
+  fast-forward, no divergence, no shallow-clone staleness this cycle.
+
 - **Run 2026-12-05 (3-hourly check, ~03:46-04:10 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 151898 → 152103 (per
@@ -1733,6 +1778,11 @@ every `evolve` call.
    checked the number the trigger itself depends on. Recommended, not
    mandated: future weekend sessions run `live-benchmark` as routine so
    this doesn't go unchecked for months again.
+
+   **Checked again 2026-12-05 (weekend all-hands, ~06:00-07:08 UTC):
+   +40.70% excess over 112 real 1d bars, up from 2026-11-21's +28.20%.**
+   See "Current state" above. Continuing to strengthen, same reading as
+   before — no trigger fires, no decision point reached.
 
    **Resolved 2026-08-30 (3-hourly check, ~00:46 UTC): tick 16's hard-call
    flag reviewed, verdict `approve`.** See "Current state" above and
@@ -3001,6 +3051,21 @@ every `evolve` call.
    data. Read-only throughout: no genome mutation, no `RiskJudge`/
    `SuperiorJudge` code path, no `live_state.json` touch,
    `evotrader.manifest` unchanged (`loop/engine.py` is not `_PROTECTED`).
+
+   **Checked 2026-12-05 (weekend all-hands): the "measured crypto borrow
+   rate" alternative-input this writeup named is not reachable from this
+   environment — closed, not just untried.** `fapi.binance.com` (where
+   Binance's real funding-rate history lives) returned HTTP 451 with
+   Binance's own "restricted location" message on a direct `curl` — this is
+   Binance's own geo-restriction, not a proxy/allowlist block (`data-api.
+   binance.vision`, the spot-kline mirror this repo already uses for
+   everything else, is unaffected). Five minutes spent, no code written.
+   Narrows the "different kind of input" options this item's own 2026-11-08
+   conclusion named down to on-chain/order-book data (not attempted, bigger
+   scope) or accepting that daily OHLCV alone may not contain a reliably-OOS
+   short-timing signal for this universe. Does not change the still-open,
+   still owner-gated question of whether to let the Researcher open a short
+   at all.
 
 6. **Equities/FX** behind the same `MarketData` interface.
 
