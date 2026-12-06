@@ -471,6 +471,39 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-06 (3-hourly check, ~09:46-10:12 UTC): 15 more real `evolve`
+  generations against the live v3 (1d) champion, no promotion — cumulative
+  candidates tried against v3 rose 154291 → 154496 (per
+  `researcher_memory.tested`), stagnation/boldness counter 11203 → 11218.**
+  No live trading this cycle (daily tick already handled at 00:20 UTC, tick
+  114; confirmed via `live_state.json`'s `updated` timestamp at session
+  start, `2026-12-06T06:58:42+00:00`, matching the prior 3-hourly check's
+  own evolve batch at ~07:08 UTC). No pending hard-call reviews
+  (`review-hard-calls` showed 0 pending, 6 reviewed so far, unchanged).
+  Champion's fold-aggregate fitness held flat at 0.916 across all 15
+  generations (931 trades, 37% win, 1% stops, 4 halts, unchanged).
+  Best-of-generation fold-fitness ranged roughly 1.234-1.760, never
+  clearing the promotion-margin bar. Backgrounded via
+  `tools/background_runner.py start`/`wait` (no `nohup`/`&`), per item 9's
+  standing rule — worked cleanly. See
+  `runs/2026-12-06-1012-evolve-batch-v3.md`. Verified before commit:
+  `python3 -m pytest -q` 505/505 both before (baseline) and after `evolve`;
+  top-level key diff of `live_state.json` (snapshotted before the batch, in
+  gitignored scratchpad, outside the repo) showed only
+  `updated`/`researcher_memory`/`lineage` changed (genome, broker, journal,
+  hard_call_reviews byte-identical); `lineage` length unchanged at 202
+  (bounded ring buffer, no new promotion attempt recorded);
+  `tools/edit_bundle_module.py sync --check` clean; dashboard rebuilt with
+  `EVO_STATE` set (`index.html` 21.4 KB, shows 154496 challenger idea(s)
+  tried). Genome still v3 (1d) live, untouched. Container synced cleanly
+  from `main` at session start via `git checkout main` + `python3
+  tools/git_sync.py` fast-forward, no divergence, no shallow-clone
+  staleness this cycle. No new structural work this cycle — item 5's
+  actionable-without-owner-sign-off angles are exhausted per the
+  2026-11-08/2026-12-05 writeups, and items 6/13 are the owner's call, not
+  a scheduled session's to re-litigate (both re-checked this week with
+  nothing new); spent the slot on a clean routine search batch instead.
+
 - **Run 2026-12-06 (3-hourly check, ~06:46-07:08 UTC): 15 more real
   `evolve` generations against the live v3 (1d) champion, run and fully
   verified locally — no promotion. Push collision with the concurrent
