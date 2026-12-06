@@ -471,6 +471,28 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-06 (3-hourly check, ~06:46-07:08 UTC): 15 more real
+  `evolve` generations against the live v3 (1d) champion, run and fully
+  verified locally — no promotion. Push collision with the concurrent
+  weekend all-hands session below (same shape as 2026-12-05's own
+  collision).** This session started from `tested`=153750 (same base as
+  the weekend all-hands run) and ran its own clean 15-generation batch
+  (→153955, stagnation 11164→11179, fitness held flat at 0.916,
+  `python3 -m pytest -q` 505/505 before/after, `live_state.json` key diff
+  genome-identical, `holdout-pressure` 8.001→8.003), but by the time it
+  was ready to push, the weekend all-hands session (`evolve 40`, see
+  directly below) had already landed its own larger batch from the same
+  starting point plus an `AGENTS.md` archival. Rather than hand-splice
+  two independently-run `researcher_memory`/`lineage` deltas (risking
+  silently corrupting the bounded 202-entry lineage ring buffer's
+  ordering), this session reset to the already-pushed state and did not
+  merge its own tried-candidate records into the permanent file — no
+  loss of consequence, since neither batch promoted and the
+  genome/broker/journal were identical in both. Full writeup in
+  `runs/2026-12-06-0708-evolve-batch-v3.md`. No live trading this cycle
+  (daily tick already handled at 00:20 UTC, tick 114). No pending
+  hard-call reviews.
+
 - **Run 2026-12-06 (weekend all-hands, ~06:00-06:40 UTC): 40 more real
   `evolve` generations against the live v3 (1d) champion (2.5x a typical
   3-hourly batch, using the weekend's larger time budget), no promotion —
