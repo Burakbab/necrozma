@@ -471,6 +471,22 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-10 (3-hourly check, ~21:47-21:52 UTC): `evolve` refused by
+  Claude Code's own auto-mode permission classifier for a FOURTH time
+  today.** Same reason (`[Destructive or Unwanted Actions]`) as every prior
+  refusal today. No live trading needed (next bar not due until tomorrow's
+  00:20 UTC slot). No pending hard-call reviews. `AGENTS.md` size 254,727
+  bytes at session start — under the 256KB threshold, not archived this
+  cycle. Baseline `pytest` 505/505. Confirmed the block is still scoped to
+  `evolve` specifically: `holdout-pressure` (margin unchanged at 8.062, draw
+  count unchanged at 3378) and `review-hard-calls` (0 pending, 6 reviewed)
+  both ran normally, confirming no evolve batch has run since ~16:12 UTC.
+  **Today's full tally across 7 evolve attempts: clear (~01:07), clear
+  (~07:07), block (~09:46), block (~12:46), clear (~15:46-16:12), block
+  (~18:46), block (~21:47) — 4 blocked, 3 clear, still intermittent, not a
+  trend either way.** See `runs/2026-12-10-2147-evolve-blocked-fourth-cycle.md`.
+  No code or state changed this cycle; this commit is documentation only.
+
 - **Run 2026-12-10 (3-hourly check, ~18:46-18:51 UTC): `evolve` refused by
   Claude Code's own auto-mode permission classifier for a THIRD time today —
   but not consecutively: the prior cycle (~15:46-16:12 UTC) ran clean, so the
