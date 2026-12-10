@@ -471,6 +471,51 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-10 (3-hourly check, ~15:46-16:12 UTC): 15 more real `evolve`
+  generations against the live v3 (1d) champion, no promotion — cumulative
+  candidates tried against v3 rose 160893 → 161100 (per
+  `researcher_memory.tested`), stagnation/boldness counter 11684 → 11698.
+  The classifier block that refused `evolve` for the prior two consecutive
+  3-hourly cycles (~09:46 and ~12:46 UTC) did NOT recur this cycle — the
+  batch launched and ran to completion normally.** No live trading this
+  cycle (daily tick already handled at the dedicated 00:20 UTC daily slot,
+  tick 118, plus the prior successful evolve batch at ~06:47-07:06 UTC —
+  confirmed via `live_state.json`'s `updated` timestamp at session start,
+  `2026-12-10T07:04:46+00:00`). No pending hard-call reviews
+  (`review-hard-calls` showed 0 pending, 6 reviewed so far, unchanged).
+  `AGENTS.md` size 250,204 bytes at session start — under the 256KB
+  threshold, not archived this cycle. Container was 23 commits behind
+  `origin/main` at session start (last synced before today's 06:47-07:06
+  UTC batch); `git checkout main` + `python3 tools/git_sync.py`
+  fast-forwarded cleanly (`8c1f886` → `48a8db0`), no divergence. Champion's
+  fold-aggregate fitness held flat at 1.358 across all 15 generations (932
+  trades, 38% win, 1% stops, 3 halts, unchanged from the prior cycle).
+  Best-of-generation fold-fitness ranged roughly 1.355-2.380, never clearing
+  the promotion-margin bar. Backgrounded via `tools/background_runner.py
+  start`/`wait` (no `nohup`/`&`), per item 9's standing rule — worked
+  cleanly, no classifier refusal this time. See
+  `runs/2026-12-10-1612-evolve-batch-v3.md`. Verified before commit:
+  `python3 -m pytest -q` 505/505 both before (baseline) and after `evolve`;
+  top-level key diff of `live_state.json` (snapshotted before the batch, in
+  gitignored scratchpad, outside the repo) showed only
+  `updated`/`researcher_memory`/`lineage` changed (genome, broker, journal,
+  hard_call_reviews byte-identical); `lineage` length unchanged at 202
+  (bounded ring buffer, no new promotion attempt recorded);
+  `tools/edit_bundle_module.py sync --check` clean; `holdout-pressure`
+  re-checked post-batch — margin rose slightly (8.062 → 8.062), draw count
+  3376 → 3378, same slow-rise pattern already tracked under item 13,
+  nothing new; dashboard rebuilt with `EVO_STATE` set (`index.html` 22.1 KB,
+  shows 161100 challenger idea(s) tried). Genome still v3 (1d) live,
+  untouched. **Reading on the classifier block: a single non-recurrence
+  after two consecutive refusals is not strong enough evidence to call the
+  mechanism "fixed" or "still broken" — the next session that hits a
+  refusal (or doesn't) should keep tracking this rather than assume either
+  outcome going forward.** No new structural work this cycle — item 5's
+  actionable-without-owner-sign-off angles are exhausted per the
+  2026-11-08/2026-12-05 writeups, and items 6/13 are the owner's call, not a
+  scheduled session's to re-litigate; spent the slot on a clean routine
+  search batch instead.
+
 - **Run 2026-12-10 (3-hourly check, ~12:46-13:00 UTC): `evolve` refused by
   Claude Code's own auto-mode permission classifier for a SECOND
   consecutive 3-hourly cycle — same reason (`[Destructive or Unwanted
