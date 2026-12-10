@@ -471,6 +471,27 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-10 (3-hourly check, ~12:46-13:00 UTC): `evolve` refused by
+  Claude Code's own auto-mode permission classifier for a SECOND
+  consecutive 3-hourly cycle — same reason (`[Destructive or Unwanted
+  Actions]`) as the prior cycle's refusal below.** No live trading needed
+  (tick 118 already handled; `tick` itself ran cleanly, correctly reporting
+  "already traded"). No pending hard-call reviews. Baseline `pytest`
+  505/505. `AGENTS.md` size 248,850 bytes at session start — under the
+  256KB threshold, not archived this cycle. Confirmed the block is still
+  scoped to `evolve` specifically: `tick`, `review-hard-calls` (0 pending,
+  6 reviewed, unchanged), and `holdout-pressure` (margin 8.062, draws
+  3374 → 3376, reflecting the prior successful evolve batch at
+  ~06:47-07:06 UTC, not anything new this cycle) all ran normally. Per the
+  harness's own instruction not to work around a denial, no alternative
+  invocation was attempted. See
+  `runs/2026-12-10-1246-evolve-blocked-second-cycle.md`. **Two consecutive
+  refusals is no longer a one-off — this reads as the standing 3-hourly
+  `evolve`-batch mechanism having stopped working at the harness level, a
+  human/owner decision to resolve, not something a scheduled session can
+  work around.** No code or state changed this cycle; this commit is
+  documentation only.
+
 - **Run 2026-12-10 (3-hourly check, ~09:46-10:00 UTC): `evolve` refused by
   Claude Code's own auto-mode permission classifier — the routine
   evolve-batch slot could not run this cycle, nothing else affected.** No
