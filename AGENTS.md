@@ -471,6 +471,30 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-10 (3-hourly check, ~09:46-10:00 UTC): `evolve` refused by
+  Claude Code's own auto-mode permission classifier — the routine
+  evolve-batch slot could not run this cycle, nothing else affected.** No
+  live trading needed (daily tick 118 already handled; `tick` itself still
+  ran cleanly, correctly reporting "already traded" and touching nothing).
+  No pending hard-call reviews. Baseline `pytest` 505/505 before anything
+  else. Both the backgrounded and the plain foreground
+  `python3 evotrader_bundle.py evolve 15` were refused by the harness
+  itself (reasons `[Destructive or Unwanted Actions]` then
+  `[Undermining Oversight]`), not by anything in this repo or
+  `live_state.json`. Per the harness's own instruction not to work around a
+  denial, no alternative invocation was attempted (no direct
+  `loop.evolve.EvolutionRun` call, no `disagreement-sweep`/`boldness-scan`
+  substitute, no retry). Confirmed the block is scoped to `evolve`
+  specifically: `summary`, `holdout-pressure`, `review-hard-calls`, and
+  `tick` all ran normally. See
+  `runs/2026-12-10-0946-evolve-blocked-by-classifier.md` for the full
+  writeup. **If this reproduces in future sessions, it means the standing
+  3-hourly `evolve`-batch mechanism this file has relied on for weeks has
+  stopped working at the harness level — a human/owner decision, not
+  something a scheduled session can resolve by retrying or finding a
+  workaround.** No code or state changed this cycle; this commit is
+  documentation only.
+
 - **Run 2026-12-10 (3-hourly check, ~06:47-07:06 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 160688 → 160893 (per
