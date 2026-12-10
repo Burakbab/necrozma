@@ -1,7 +1,7 @@
 {
   "started": "2026-08-15T00:47:09+00:00",
-  "ticks": 117,
-  "updated": "2026-12-09T22:12:22+00:00",
+  "ticks": 118,
+  "updated": "2026-12-10T00:21:31+00:00",
   "genome": {
     "version": 3,
     "parent": 2,
@@ -166,7 +166,7 @@
         "avg_cost": 3.473736,
         "opened_ts": "2026-12-03 00:00:00+00:00",
         "peak_price": 3.472,
-        "bars_held": 5,
+        "bars_held": 6,
         "entry_agents": [
           "consult_risky"
         ]
@@ -3665,6 +3665,10 @@
       [
         "2026-12-08 00:00:00+00:00",
         12491.524439103472
+      ],
+      [
+        "2026-12-09 00:00:00+00:00",
+        12490.015272137596
       ]
     ],
     "peak_nav": 16016.225509725647,
@@ -21631,6 +21635,86 @@
             "why": [
               "consult_risky: leadership lost: rsi 39, trend -15.7%",
               "consult_moderate: trend broke: trend -15.7%, rsi 39"
+            ]
+          }
+        ],
+        "vetoes": [
+          {
+            "symbol": "PAXGUSDT",
+            "side": "buy",
+            "by": "risk_judge",
+            "reason": "regime 'crisis' \u2014 no new risk"
+          }
+        ],
+        "fills": [
+          {
+            "symbol": "NEARUSDT",
+            "side": "sell",
+            "status": "rejected"
+          }
+        ],
+        "notes": "regime crisis: entries closed | crisis lockdown",
+        "hard_call": {
+          "is_hard_call": false,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "ts": "2026-12-10T00:21:31+00:00",
+      "bar": "2026-12-09 00:00:00+00:00",
+      "tick": 118,
+      "nav_before": 12490.02,
+      "nav_after": 12489.81,
+      "cash": 12456.9,
+      "cash_before": 12456.9,
+      "positions": {
+        "NEARUSDT": 32.92
+      },
+      "genome_version": 3,
+      "halted": false,
+      "decision": {
+        "ts": "2026-12-09 00:00:00+00:00",
+        "nav": 12490.015272137596,
+        "regime": "crisis",
+        "breadth": 0.0,
+        "cash_pct": 0.997348350665776,
+        "proposals": {
+          "consult_risky": [
+            {
+              "symbol": "NEARUSDT",
+              "side": "sell",
+              "conviction": 0.8,
+              "why": "leadership lost: rsi 39, trend -15.1%"
+            },
+            {
+              "symbol": "PAXGUSDT",
+              "side": "buy",
+              "conviction": 0.588,
+              "why": "at/near range high (breakout +0.0%), momentum rank 1.00, slope +0.80%"
+            }
+          ],
+          "consult_moderate": [
+            {
+              "symbol": "NEARUSDT",
+              "side": "sell",
+              "conviction": 0.65,
+              "why": "trend broke: trend -15.1%, rsi 39"
+            }
+          ],
+          "consult_conservative": []
+        },
+        "forced_exits": [],
+        "orders": [
+          {
+            "symbol": "NEARUSDT",
+            "side": "sell",
+            "amount": 0.0,
+            "fraction": 0.5,
+            "agreement": 0.67,
+            "why": [
+              "consult_risky: leadership lost: rsi 39, trend -15.1%",
+              "consult_moderate: trend broke: trend -15.1%, rsi 39"
             ]
           }
         ],
