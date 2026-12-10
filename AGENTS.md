@@ -471,6 +471,27 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-10 (3-hourly check, ~18:46-18:51 UTC): `evolve` refused by
+  Claude Code's own auto-mode permission classifier for a THIRD time today —
+  but not consecutively: the prior cycle (~15:46-16:12 UTC) ran clean, so the
+  pattern across today's four cycles is block/block/clear/block, not a
+  simple on/off switch.** No live trading needed (tick 118 already handled;
+  `tick` itself ran cleanly, correctly reporting "already traded"). No
+  pending hard-call reviews (0 pending, 6 reviewed, unchanged). `AGENTS.md`
+  size 253,298 bytes at session start — under the 256KB threshold, not
+  archived this cycle. Baseline `python3 -m pytest -q` 505/505. Confirmed
+  the block is still scoped to `evolve` specifically: `tick` and
+  `holdout-pressure` (margin 8.062, draws unchanged at 3378, confirming no
+  evolve batch ran) both worked normally. Per the harness's own instruction
+  not to work around a denial, no alternative invocation was attempted. See
+  `runs/2026-12-10-1849-evolve-blocked-third-cycle.md`. **Reading: the
+  intermittency itself (not a hard permanent block, not fully resolved
+  either) is probably more useful signal for whoever investigates at the
+  harness level than either "broken" or "fixed" would be — future sessions
+  should keep logging each occurrence rather than assume a trend from any
+  single data point.** No code or state changed this cycle; this commit is
+  documentation only.
+
 - **Run 2026-12-10 (3-hourly check, ~15:46-16:12 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 160893 → 161100 (per
