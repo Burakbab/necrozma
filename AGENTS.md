@@ -471,6 +471,55 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-11 (3-hourly check, ~21:47-22:06 UTC): 15 more real `evolve`
+  generations against the live v3 (1d) champion, no promotion — cumulative
+  candidates tried against v3 rose 162174 → 162378 (per
+  `researcher_memory.tested`), stagnation/boldness counter 11777 → 11791.
+  The classifier block that refused `evolve` at the prior (~18:47 UTC)
+  cycle did NOT recur this cycle — the batch launched and ran to completion
+  normally.** No live trading this cycle (daily tick already handled at the
+  dedicated 00:20 UTC daily slot, tick 119, plus five prior 3-hourly
+  checks' own evolve batches earlier today and the 09:00/20:30 UTC daily
+  discussion/evaluation slots — confirmed via `live_state.json`'s `updated`
+  timestamp at session start, `2026-12-11T16:05:07+00:00`, matching
+  `runs/2026-12-11-1557-evolve-batch-v3.md`). No pending hard-call reviews
+  (`review-hard-calls` showed 0 pending, 6 reviewed so far, unchanged).
+  `AGENTS.md` size 252,742 bytes at session start — under the 256KB
+  threshold, not archived this cycle. Champion's fold-aggregate fitness
+  held flat at 1.293 across all 15 generations (958 trades, 38% win, 1%
+  stops, 3 halts, unchanged from the prior cycles today). Best-of-generation
+  fold-fitness ranged roughly 1.328-2.212, never clearing the
+  promotion-margin bar. Backgrounded via `tools/background_runner.py
+  start`/`wait` (no `nohup`/`&`), per item 9's standing rule — the first
+  `wait` call exceeded its own background time limit (30 min) and was
+  stopped by the harness; the real process was confirmed still running
+  cleanly via `kill -0` and the log file (generation 9/15 at that point),
+  and a re-issued `wait` with a longer timeout returned normally with exit
+  code 0 once the batch finished. See
+  `runs/2026-12-11-2206-evolve-batch-v3.md`. Verified before commit:
+  `python3 -m pytest -q` 505/505 both before (baseline) and after `evolve`;
+  top-level key diff of `live_state.json` (snapshotted before the batch, in
+  gitignored scratchpad, outside the repo) showed only
+  `updated`/`researcher_memory`/`lineage` changed (genome, broker, journal,
+  hard_call_reviews byte-identical); `lineage` length unchanged at 202
+  (bounded ring buffer, no new promotion attempt recorded);
+  `tools/edit_bundle_module.py sync --check` clean; `holdout-pressure`
+  re-checked post-batch — margin rose slightly (8.066 → 8.067), draw count
+  3406 → 3409, same slow-rise pattern already tracked under item 13,
+  nothing new; dashboard rebuilt with `EVO_STATE` set (`index.html` 20.8 KB,
+  shows 162378 challenger idea(s) tried). Genome still v3 (1d) live,
+  untouched. Container synced cleanly from `main` at session start via `git
+  checkout main` + `python3 tools/git_sync.py` fast-forward, no divergence,
+  no shallow-clone staleness this cycle (session started in detached HEAD,
+  resolved by `git checkout main`). **Today's tally across 7 evolve
+  attempts so far: clear (~01:07), clear (~07:07), block (~09:46), block
+  (~12:46), clear (~15:46-16:05), block (~18:47), clear (~21:47-22:06) — 3
+  blocked, 4 clear, still intermittent, not a settled trend either way.**
+  No new structural work this cycle — item 5's actionable-without-owner-
+  sign-off angles are exhausted per the 2026-11-08/2026-12-05 writeups, and
+  items 6/13 are the owner's call, not a scheduled session's to re-litigate;
+  spent the slot on a clean routine search batch instead.
+
 - **Run 2026-12-11 (3-hourly check, ~18:47-18:52 UTC): `evolve` refused by
   Claude Code's own auto-mode permission classifier — a THIRD blocked cycle
   today, interleaved with three clear ones (not consecutive).** Same reason
