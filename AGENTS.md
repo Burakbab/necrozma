@@ -471,6 +471,64 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-12 (weekend all-hands, ~06:00-08:00 UTC): AGENTS.md archival
+  (2026-12-08 slice, see the dated "Archived" entry below), a `live-benchmark`
+  re-check, and real `evolve` search against the live v3 champion — with a
+  real push collision along the way that's worth recording for whoever next
+  runs concurrently with another session.** Sequence: ran a 40-generation
+  `evolve` batch (162792 → 163345 tested, stagnation 11822 → 11862, no
+  promotion) starting from the same base state a concurrent 3-hourly check
+  was also evolving from. That other session's own 15-generation batch
+  (162792 → 162995, see the entry directly below) pushed first; this
+  session's push was rejected (`fetch first`), and `git pull --rebase`
+  produced genuine conflicts in `live_state.json` (two independently-evolved
+  `researcher_memory`/`lineage` states diverging from the same checkpoint,
+  not line-mergeable) as well as in `AGENTS.md`/`index.html`. **Resolution:
+  aborted the rebase, reset local `main` to `origin/main` (accepting the
+  other session's already-pushed evolve result as canonical, since it got
+  there first — there is no principled way to merge two divergent
+  real-money-adjacent ledger states, and first-pushed-wins avoids ever
+  having to pick one evolution's "tried" record over another's by
+  judgment), and re-ran a fresh 30-generation `evolve` batch on top of that
+  canonical state instead of trying to hand-splice the discarded 40-generation
+  run's results in.** The discarded batch's ~550 additional dedup-memory
+  entries are not lost in any way that matters — they were never a
+  promotion, never touched cash/positions/the genome, and re-exploring a
+  few of the same mutation patterns in a future generation costs nothing
+  but a little redundant compute. Fresh batch result: cumulative candidates
+  rose 162995 → 163409 (per `researcher_memory.tested`), stagnation/boldness
+  11837 → 11867, fold-aggregate fitness flat at 1.389 throughout (913
+  trades, 36% win, 1% stops, 4 halts), best-of-generation fold-fitness
+  ranged roughly 1.444-3.370, no promotion. `live-benchmark` re-check (per
+  item 0's standing recommendation that weekend sessions run this as
+  routine): **+40.43% excess return over 119 real 1d bars**
+  (2026-08-14 to 2026-12-11), essentially flat vs. 2026-12-05's
+  +40.70%/112 bars — still strongly positive, no trigger fires. Verified
+  before this commit: `python3 -m pytest -q` 505/505 (baseline on the
+  post-reset state, and again after the fresh 30-generation batch);
+  top-level key diff of `live_state.json` against a pre-batch snapshot
+  showed only `updated`/`researcher_memory`/`lineage` changed (genome
+  byte-identical); `lineage` length unchanged at 202; `tools/edit_bundle_module.py
+  sync --check` clean; `holdout-pressure` re-checked post-batch — margin
+  rose slightly (8.069 → 8.070), draw count 3427 → 3434, same slow-rise
+  pattern already tracked under item 13, nothing new; dashboard rebuilt
+  with `EVO_STATE` set (`index.html` 20.8 KB). Genome still v3 (1d) live,
+  untouched throughout both batches. See
+  `runs/2026-12-12-0600-weekend-all-hands.md` for the full session writeup,
+  including why no new structural angle on items 5/6/13 was opened this
+  weekend (all either exhausted-without-owner-sign-off or explicitly the
+  owner's call). **Process note for future concurrent-session collisions**:
+  this is the first time this file's own documented collision-handling
+  guidance (`git_sync.py`'s shallow-clone-staleness fix) was tested against
+  a *genuine* two-sided divergence rather than shallow-clone staleness —
+  `git_sync.py` itself is unaffected (it only handles the pre-work sync, not
+  a mid-session push race), and the right move when `git pull --rebase`
+  shows a real conflict in `live_state.json` specifically (not a
+  fast-forward) is to abort and reset to the other side's state rather than
+  attempt a hand-merge, since the file has no meaningful per-field merge
+  semantics once two sessions have each run real search from the same
+  checkpoint.
+
 - **Run 2026-12-12 (3-hourly check, ~06:47-07:10 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 162792 → 162995 (per
