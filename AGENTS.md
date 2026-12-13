@@ -471,6 +471,46 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-13 (3-hourly check, ~00:46-01:08 UTC): 15 more real `evolve`
+  generations against the live v3 (1d) champion, no promotion — cumulative
+  candidates tried against v3 rose 164231 → 164433 (per
+  `researcher_memory.tested`), stagnation/boldness counter 11927 → 11942.**
+  No live trading this cycle (daily tick already handled at the dedicated
+  00:20 UTC daily slot, tick 121, no trade — confirmed via
+  `live_state.json`'s `updated` timestamp at session start,
+  `2026-12-13T00:21:17+00:00`, matching `runs/2026-12-13-0020-daily-trading.md`;
+  this is the first 3-hourly check after today's daily tick). No pending
+  hard-call reviews (`review-hard-calls` showed 0 pending, 6 reviewed so far,
+  unchanged). `AGENTS.md` size 239,224 bytes at session start — under the
+  256KB threshold, not archived this cycle. Champion's fold-aggregate
+  fitness held flat at 1.132 across all 15 generations (964 trades, 39%
+  win, 1% stops, 3 halts — a day-to-day drift from the prior cycle's 1.389,
+  consistent with the standing `fold-date-sensitivity` finding that the
+  real evolve-time fold-aggregate score depends on the as-of date the
+  sliding 4-year window ends on, not a regression). Best-of-generation
+  fold-fitness ranged roughly 1.132-2.411, never clearing the
+  promotion-margin bar. Backgrounded via `tools/background_runner.py
+  start`/`wait` (no `nohup`/`&`), per item 9's standing rule — ran cleanly
+  end to end, no classifier refusal, exit code 0. See
+  `runs/2026-12-13-0108-evolve-batch-v3.md`. Verified before commit:
+  `python3 -m pytest -q` 505/505 both before (baseline) and after `evolve`;
+  top-level key diff of `live_state.json` (snapshotted before the batch, in
+  gitignored scratchpad, outside the repo) showed only
+  `updated`/`researcher_memory`/`lineage` changed (genome, broker, journal,
+  hard_call_reviews byte-identical); `lineage` length unchanged at 202
+  (bounded ring buffer, no new promotion attempt recorded);
+  `tools/edit_bundle_module.py sync --check` clean; `holdout-pressure`
+  re-checked post-batch — margin rose slightly (8.073 → 8.074), draw count
+  3449 → 3459, same slow-rise pattern already tracked under item 13, nothing
+  new; dashboard rebuilt with `EVO_STATE` set (`index.html` 19.8 KB). Genome
+  still v3 (1d) live, untouched. Container synced cleanly from `main` at
+  session start via `git checkout main` + `python3 tools/git_sync.py`
+  fast-forward, no divergence. No new structural work this cycle — item 5's
+  actionable-without-owner-sign-off angles are exhausted per the
+  2026-11-08/2026-12-05 writeups, and items 6/13 are the owner's call, not a
+  scheduled session's to re-litigate; spent the slot on a clean routine
+  search batch instead.
+
 - **Run 2026-12-13 (daily trading, ~00:20-00:21 UTC): tick 121, no trade —
   `crisis` regime lockdown rejected the proposed NEARUSDT sell, same pattern
   as tick 120.** NAV $12,486.08 → $12,486.32 (position unchanged: 29.43
