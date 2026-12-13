@@ -471,6 +471,62 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-13 (weekend all-hands, ~06:00-06:30 UTC): a deeper 40-generation
+  `evolve` batch against the live v3 (1d) champion (bigger than a 3-hourly
+  check's usual 15, per this slot's larger time budget), no promotion, plus
+  a routine `live-benchmark` re-check — no new structural work opened, same
+  conclusion the last several weekend/3-hourly sessions have already
+  recorded.** Cumulative candidates tried against v3 rose 164638 → 165186
+  (per `researcher_memory.tested`), stagnation/boldness counter 11956 →
+  11996. Champion's fold-aggregate fitness held flat at 1.132 across all 40
+  generations (964 trades, 39% win, 1% stops, 3 halts, unchanged from the
+  prior cycle). Best-of-generation fold-fitness ranged roughly 1.125-2.629,
+  never clearing the promotion-margin bar. `live-benchmark` re-check (per
+  item 0's standing recommendation that weekend sessions run this as
+  routine): **+40.75% excess return over 120 real 1d bars**
+  (2026-08-14 to 2026-12-12), essentially flat vs. the prior 3-hourly
+  check's own trajectory (+40.70%/112 bars on 2026-12-05) — still strongly
+  positive, no trigger fires. Backgrounded via `tools/background_runner.py
+  start`/`wait` (no `nohup`/`&`), per item 9's standing rule — ran cleanly
+  end to end, no classifier refusal, exit code 0, ~25 minutes for the full
+  40 generations. Verified before commit: `python3 -m pytest -q` 505/505
+  both before (baseline) and after `evolve`; top-level key diff of
+  `live_state.json` (snapshotted before the batch, in gitignored
+  scratchpad, outside the repo) showed only `updated`/`researcher_memory`/
+  `lineage` changed (genome, broker, journal, hard_call_reviews
+  byte-identical); `lineage` length unchanged at 202 (bounded ring buffer,
+  no new promotion attempt recorded); genome version unchanged at 3;
+  `tools/edit_bundle_module.py sync --check` clean; `holdout-pressure`
+  re-checked post-batch — margin rose slightly (8.076 → 8.079), draw count
+  3471 → 3497, same slow-rise pattern already tracked under item 13,
+  nothing new; dashboard rebuilt with `EVO_STATE` set (`index.html` 20.5
+  KB). Genome still v3 (1d) live, untouched. Container synced cleanly from
+  `main` at session start via `git checkout main` + `python3
+  tools/git_sync.py` fast-forward, no divergence (4 commits behind, all
+  from the prior day's 3-hourly checks and daily tick). No pending
+  hard-call reviews (`review-hard-calls` showed 0 pending, 6 reviewed so
+  far, unchanged). `AGENTS.md` size 244,739 bytes at session start — well
+  under the 256KB threshold, not archived this cycle (already archived
+  earlier today at the 00:20 UTC daily-trading run). **Why no new
+  structural angle was opened this weekend**: re-read the full "Next
+  steps" list before starting — item 5 (short selling) was declared
+  running into a real ceiling as of the 2026-11-08 writeup (three
+  independently-constructed confirmation signals all showed the same
+  in-sample-sweet-spot-fails-out-of-sample shape, and no variant tried has
+  ever profited in a real severe crash), and the one remaining
+  alternative-input idea it named (a measured crypto borrow rate instead
+  of the modelled constant) was checked and closed 2026-12-05 — Binance's
+  real funding-rate endpoint (`fapi.binance.com`) returns HTTP 451
+  (geo-restricted), not reachable from this environment; item 6
+  (equities/FX) and item 13 (holdout-sigma decay/reset) both remain
+  explicitly the owner's call, already quantified, not a scheduled
+  session's to re-litigate. With no unexplored angle that doesn't need
+  either new data this environment can't reach or an owner decision,
+  this slot's highest-value use was the routine search batch (sized up for
+  the extra time budget) plus the recommended live-benchmark check, done
+  cleanly and verified, rather than forcing a new angle that would just
+  re-confirm an already-closed finding.
+
 - **Run 2026-12-13 (3-hourly check, ~03:46-04:07 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 164433 → 164638 (per
