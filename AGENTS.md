@@ -471,6 +471,20 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-14 (daily trading, ~00:20-00:21 UTC): tick 122, no trade —
+  `crisis` regime lockdown rejected the proposed NEARUSDT sell, same
+  pattern as ticks 120/121.** NAV $12,486.47 → $12,486.68 (position
+  unchanged: 29.78 NEARUSDT, cash $12,456.90). 122 % 7 = 3, so no `evolve`
+  batch this cycle per the daily-run protocol. `review-hard-calls`: 0
+  pending, 6 reviewed, unchanged. `AGENTS.md` size 260,258 bytes at session
+  start — close to the 256KB threshold but still under; kept this entry
+  short rather than archive, same reasoning as the 2026-12-13 daily-trading
+  entry (a routine daily slot isn't the place for a careful chronological
+  cut) — flagging again for the next session with room. Dashboard rebuilt
+  (`index.html` 19.4 KB). Genome still v3 (1d), constitution
+  `726dfa4bac85891a`, both unchanged. Container synced cleanly, fast-forward,
+  no divergence.
+
 - **Run 2026-12-13 (3-hourly check, ~21:47-22:08 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 165801 → 166009 (per
