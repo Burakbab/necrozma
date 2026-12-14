@@ -471,6 +471,23 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-14 (3-hourly check, ~12:46-12:50 UTC): `evolve` refused by
+  Claude Code's own auto-mode permission classifier — the same intermittent
+  block logged repeatedly in prior cycles.** Same reason
+  (`[Destructive or Unwanted Actions]`) as every prior refusal. No live
+  trading needed (tick 122 already handled; next bar not due until
+  tomorrow's 00:20 UTC slot). No pending hard-call reviews (0 pending, 6
+  reviewed, unchanged). `AGENTS.md` size 255,073 bytes at session start —
+  under the 256KB threshold, not archived this cycle. Baseline
+  `python3 -m pytest -q` 505/505. Confirmed the block is scoped to `evolve`
+  specifically: `holdout-pressure` ran normally, reporting the same margin
+  (8.087) and draw count (3548) as the end of the prior (~09:47-10:12 UTC)
+  cycle's evolve batch — confirming no batch ran this cycle, not a silent
+  success or corruption. Per the harness's own instruction not to work
+  around a denial, no alternative invocation was attempted. See
+  `runs/2026-12-14-1250-evolve-blocked.md`. No code or state changed this
+  cycle; this commit is documentation only.
+
 - **Run 2026-12-14 (3-hourly check, ~09:47-10:12 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — cumulative
   candidates tried against v3 rose 166618 → 166820 (per
