@@ -1,7 +1,7 @@
 {
   "started": "2026-08-15T00:47:09+00:00",
-  "ticks": 122,
-  "updated": "2026-12-14T22:11:46+00:00",
+  "ticks": 123,
+  "updated": "2026-12-15T00:21:43+00:00",
   "genome": {
     "version": 3,
     "parent": 2,
@@ -154,24 +154,12 @@
   },
   "broker": {
     "start_cash": 10000,
-    "cash": 12456.896131456784,
+    "cash": 12483.796721858916,
     "fee_bps": 10,
     "slippage_bps": 5,
     "min_order": 25,
     "borrow_bps_per_bar": 0.0,
-    "positions": {
-      "NEARUSDT": {
-        "symbol": "NEARUSDT",
-        "qty": 11.790366920901368,
-        "avg_cost": 3.473736,
-        "opened_ts": "2026-12-03 00:00:00+00:00",
-        "peak_price": 3.472,
-        "bars_held": 10,
-        "entry_agents": [
-          "consult_risky"
-        ]
-      }
-    },
+    "positions": {},
     "fills": [
       {
         "ts": "2026-08-14 00:00:00+00:00",
@@ -1772,6 +1760,16 @@
         "ref_price": 2.946,
         "fee": 0.034717053738500946,
         "reason": "consult_risky: leadership lost: rsi 39, trend -16.5% | consult_moderate: trend broke: trend -16.5%, rsi 39"
+      },
+      {
+        "ts": "2026-12-14 00:00:00+00:00",
+        "symbol": "NEARUSDT",
+        "side": "sell",
+        "qty": 11.790366920901368,
+        "price": 2.2838575000000003,
+        "ref_price": 2.285,
+        "fee": 0.026927517920052504,
+        "reason": "guardian: stop loss hit (-33.9%)"
       }
     ],
     "closed": [
@@ -3195,6 +3193,21 @@
         "entry_agents": [
           "consult_risky"
         ]
+      },
+      {
+        "symbol": "NEARUSDT",
+        "qty": 11.790366920901368,
+        "entry_price": 3.473736,
+        "exit_price": 2.2838575000000003,
+        "entry_ts": "2026-12-03 00:00:00+00:00",
+        "exit_ts": "2026-12-14 00:00:00+00:00",
+        "pnl": -14.056031624211789,
+        "pnl_pct": -0.34253567340753577,
+        "bars_held": 11,
+        "exit_reason": "guardian: stop loss hit (-33.9%)",
+        "entry_agents": [
+          "consult_risky"
+        ]
       }
     ],
     "nav_history": [
@@ -3685,6 +3698,10 @@
       [
         "2026-12-13 00:00:00+00:00",
         12486.466371694405
+      ],
+      [
+        "2026-12-14 00:00:00+00:00",
+        12483.978604274094
       ]
     ],
     "peak_nav": 16016.225509725647,
@@ -22018,6 +22035,44 @@
           }
         ],
         "notes": "regime crisis (scale 0.00), breadth 0% | crisis lockdown",
+        "hard_call": {
+          "is_hard_call": false,
+          "reasons": []
+        }
+      }
+    },
+    {
+      "ts": "2026-12-15T00:21:43+00:00",
+      "bar": "2026-12-14 00:00:00+00:00",
+      "tick": 123,
+      "nav_before": 12483.98,
+      "nav_after": 12483.8,
+      "cash": 12483.8,
+      "cash_before": 12456.9,
+      "positions": {},
+      "genome_version": 3,
+      "halted": false,
+      "decision": {
+        "ts": "2026-12-14 00:00:00+00:00",
+        "nav": 12483.978604274094,
+        "regime": "bear",
+        "breadth": 0.0,
+        "cash_pct": 0.9999854307331867,
+        "proposals": {
+          "consult_risky": [],
+          "consult_moderate": [],
+          "consult_conservative": []
+        },
+        "forced_exits": [
+          {
+            "symbol": "NEARUSDT",
+            "why": "guardian: stop loss hit (-33.9%)"
+          }
+        ],
+        "orders": [],
+        "vetoes": [],
+        "fills": [],
+        "notes": "regime bear (scale 0.25), breadth 0%",
         "hard_call": {
           "is_hard_call": false,
           "reasons": []
