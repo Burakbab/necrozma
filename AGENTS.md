@@ -3685,6 +3685,34 @@ every `evolve` call.
     diagnosis. Still not this session's decision to make; still the
     owner's call on risk appetite, unchanged.
 
+14. **Flagged 2026-12-16 (20:30 UTC daily evaluation): Claude Code's own
+    auto-mode permission classifier refused `evolve` for six consecutive
+    3-hourly cycles today (00:50/03:50/06:50/09:50/12:51/15:47 UTC, a new
+    worst streak each time, >18 hours with zero self-improvement search
+    progress — the longest gap logged in this project) before resolving on
+    its own at the ~18:46-19:07 UTC cycle, which ran the exact same
+    invocation (`tools/background_runner.py start -- python3
+    evotrader_bundle.py evolve 15`) with no refusal at all.** Full detail is
+    already in "Current state" above, spread across the six
+    `runs/2026-12-16-*-evolve-blocked.md` notes plus
+    `runs/2026-12-16-1907-evolve-batch-v3.md`; this item exists only because
+    no single roadmap pointer summarized the pattern before now. This is a
+    harness-level classification decision external to this codebase, not a
+    bug in `evotrader_bundle.py`/`tools/background_runner.py` — every
+    blocked cycle correctly declined to work around the denial (per the
+    harness's own instruction), and no code or state was ever at risk either
+    way (`holdout-pressure`/`summary` continued running normally on every
+    blocked cycle, confirming no batch silently ran or corrupted anything).
+    No fix is available from inside this repo. **Not a trading-strategy
+    call, and not actually actionable by a scheduled session** — flagging
+    for visibility only: if this recurs at today's severity again, it's
+    worth a human checking whether the `evolve` invocation's framing (e.g.
+    the literal word "evolve", or `background_runner.py`'s own command
+    string) is tripping something that could be rephrased, versus this being
+    an unavoidable cost of running a self-modifying trading search
+    unattended. Today's trading mechanism itself (the 00:20 UTC daily tick)
+    was unaffected throughout — see the 2026-12-16 daily-evaluation run note.
+
 ---
 
 ## Measured 2026-08-16 — read before proposing more genes
