@@ -471,6 +471,35 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-16 (3-hourly check, ~15:46-15:51 UTC): `evolve` refused by
+  Claude Code's own auto-mode permission classifier — the sixth
+  consecutive blocked cycle today, a new record streak (prior worst was
+  five consecutive, logged at the immediately prior ~12:46-12:51 UTC
+  cycle).** Same reason (`[Destructive or Unwanted Actions]`) as every
+  prior refusal, again attempted via `tools/background_runner.py
+  start -- python3 evotrader_bundle.py evolve 15` (the recommended
+  invocation per item 9's standing rule) — blocked before the command
+  ever ran. No live trading needed (today's daily tick, 124, no trade,
+  already handled at the dedicated 00:20 UTC daily slot). No pending
+  hard-call reviews (0 pending, 6 reviewed, unchanged). Baseline
+  `python3 -m pytest -q` 505/505 (100.40s). Confirmed the block is scoped
+  to `evolve` specifically: `holdout-pressure` ran normally, reporting the
+  same margin (8.099) and draw count (3640) as the end of the prior
+  cycle's own blocked check — confirming no batch ran this cycle either,
+  not a silent success or corruption. `AGENTS.md` size 248,142 bytes at
+  session start — well under the 256KB threshold, not archived this
+  cycle. No `evolve` batch has now run since 2026-12-15's ~21:47-22:07
+  UTC cycle — over 18 hours with zero self-improvement search progress,
+  the longest such gap logged in this file, surpassing the ">15 hours"
+  figure logged at the ~12:51 UTC cycle earlier today. Every single
+  3-hourly check today (six in a row, spanning ~15 hours of wall-clock
+  time) has hit this same block — surfaced to the user directly this
+  cycle given the escalating, unresolved, now-100%-of-attempts nature of
+  the block. Per the harness's own instruction not to work around a
+  denial, no alternative invocation was attempted. See
+  `runs/2026-12-16-1547-evolve-blocked.md`. No code or state changed this
+  cycle; this commit is documentation only.
+
 - **Run 2026-12-16 (3-hourly check, ~12:46-12:51 UTC): `evolve` refused by
   Claude Code's own auto-mode permission classifier — the fifth
   consecutive blocked cycle today, the longest streak logged in this
