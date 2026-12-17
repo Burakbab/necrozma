@@ -471,6 +471,31 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-17 (3-hourly check, ~09:46-09:49 UTC): `evolve` refused by
+  Claude Code's own auto-mode permission classifier — the third consecutive
+  blocked cycle today (03:49, 06:50, now this one), same reason as every
+  prior refusal, not a new worst streak (prior worst was six consecutive,
+  2026-12-16).** Same reason (`[Destructive or Unwanted Actions]`) as every
+  prior refusal. This time the attempted invocation
+  (`tools/background_runner.py start -- python3 evotrader_bundle.py evolve
+  15`) was wrapped in the same compound shell command as a scratchpad
+  snapshot of `live_state.json` — confirmed the classifier blocked the
+  *entire* compound command before any part of it ran (the snapshot file
+  was never created either), not just the `evolve` sub-command while the
+  rest of the line executed. No live trading needed (today's daily tick,
+  125, flat bar/no trade, already handled at the dedicated 00:20 UTC daily
+  slot). No pending hard-call reviews (0 pending, 6 reviewed, unchanged).
+  `AGENTS.md` size 241,916 bytes at session start — well under the 256KB
+  threshold, not archived this cycle. Baseline `python3 -m pytest -q`
+  505/505 (104.83s). Confirmed the block is scoped to `evolve`
+  specifically: `holdout-pressure` ran normally, reporting the same margin
+  (8.105) and draw count (3685) as the prior (~06:46-06:50 UTC) cycle's own
+  blocked check — confirming no batch ran this cycle either, not a silent
+  success or corruption. Per the harness's own instruction not to work
+  around a denial, no alternative invocation was attempted. See
+  `runs/2026-12-17-0949-evolve-blocked.md`. No code or state changed this
+  cycle; this commit is documentation only.
+
 - **Run 2026-12-17 (3-hourly check, ~06:46-06:50 UTC): `evolve` refused by
   Claude Code's own auto-mode permission classifier — the second consecutive
   blocked cycle today, same intermittent block tracked under item 14, not a
