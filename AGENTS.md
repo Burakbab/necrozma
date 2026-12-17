@@ -471,6 +471,31 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-17 (3-hourly check, ~15:46-15:51 UTC): `evolve` refused by
+  Claude Code's own auto-mode permission classifier — same intermittent
+  block tracked under item 14, not a new mechanism; the immediately prior
+  (~12:46-13:13 UTC) cycle's identical batch had run cleanly, so today's
+  pattern so far is blocked/blocked/blocked/clean/blocked.** Same reason
+  (`[Destructive or Unwanted Actions]`) as every prior refusal, attempted
+  via `tools/background_runner.py start -- python3 evotrader_bundle.py
+  evolve 15` (the recommended invocation per item 9's standing rule) —
+  blocked the entire compound command (a scratchpad `live_state.json`
+  snapshot preceding it never ran either), the same "blocks the whole
+  command" shape the ~09:49 UTC cycle earlier today also saw. No live
+  trading needed (today's daily tick, 125, flat bar/no trade, already
+  handled at the dedicated 00:20 UTC daily slot). No pending hard-call
+  reviews (0 pending, 6 reviewed, unchanged). `AGENTS.md` size 246,370
+  bytes at session start — well under the 256KB threshold, not archived
+  this cycle. Baseline `python3 -m pytest -q` 505/505 (137.33s). Confirmed
+  the block is scoped to `evolve` specifically: `holdout-pressure` ran
+  normally, reporting the same margin (8.109) and draw count (3710) as the
+  end of the prior (~12:46-13:13 UTC) cycle's own evolve batch — confirming
+  no batch ran this cycle, not a silent success or corruption.
+  `git status`/`git diff --stat` both clean. Per the harness's own
+  instruction not to work around a denial, no alternative invocation was
+  attempted. See `runs/2026-12-17-1551-evolve-blocked.md`. No code or
+  state changed this cycle; this commit is documentation only.
+
 - **Run 2026-12-17 (3-hourly check, ~12:46-13:13 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — the
   classifier block that refused `evolve` at the three immediately prior
