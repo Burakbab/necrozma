@@ -471,6 +471,34 @@ result, so a future session doesn't re-litigate them. Item 6 is still open.
 
 ## Current state
 
+- **Run 2026-12-18 (daily trading, ~00:20-00:27 UTC): tick 126, no trade,
+  flat bar — plus 3 more real `evolve` generations against the live v3 (1d)
+  champion (126 % 7 == 0), no promotion.** NAV unchanged at $12,483.80
+  (positions `{}`, cash $12,483.80) — this is the first daily tick in a
+  while with zero forced-exit or discretionary activity at all, nothing to
+  report beyond "flat". Cumulative candidates tried against v3 rose
+  169908 → 169949 (per `researcher_memory.tested`), stagnation/boldness
+  counter 12341 → 12344. Champion's fold-aggregate fitness held flat at
+  0.876 across all 3 generations (913 trades, 37% win, 1% stops, 4 halts).
+  Best-of-generation fold-fitness ranged 1.092–1.586, never clearing the
+  promotion-margin bar. Backgrounded via `tools/background_runner.py
+  start`/`wait` (no `nohup`/`&`), per item 9's standing rule — ran cleanly
+  end to end, no classifier refusal (unlike several of 2026-12-16/17's
+  3-hourly cycles per item 14), exit code 0. See
+  `runs/2026-12-18-0020-daily-trading.md`. Verified: `python3 -m pytest -q`
+  505/505 after the evolve batch; `review-hard-calls` 0 pending, 6 reviewed,
+  unchanged; `holdout-pressure` re-checked post-batch — margin rose
+  slightly (8.112 → 8.117), draw count 3770 → 3774, same slow-rise pattern
+  already tracked under item 13, nothing new; dashboard rebuilt with
+  `EVO_STATE` set (`index.html` 20.9 KB). `AGENTS.md` size 253,390 bytes at
+  session start — under the 256KB threshold, not archived this cycle.
+  Genome still v3 (1d) live, untouched; no promotion, so no README update
+  needed. Container synced cleanly from `main` at session start
+  (fast-forward, 10 commits behind, started in detached HEAD). No new
+  structural work this cycle — items 5/6/13 are the owner's call, not a
+  scheduled session's to re-litigate; spent the slot on the routine daily
+  tick plus a clean evolve batch.
+
 - **Run 2026-12-17 (3-hourly check, ~21:47-22:12 UTC): 15 more real `evolve`
   generations against the live v3 (1d) champion, no promotion — the
   established clean cadence held (no classifier refusal this cycle).**
